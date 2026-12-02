@@ -1,0 +1,163 @@
+
+/* ==============================
+   BOTANICAL JOURNEY
+============================== */
+
+.botanical-journey {
+  position: relative;
+  isolation: isolate;
+  background: var(--background);
+}
+
+.botanical-journey-content {
+  position: relative;
+  z-index: 1;
+}
+
+.botanical-journey .featured-projects,
+.botanical-journey .skills-section {
+  background: transparent;
+}
+
+/* ==============================
+   FALLING BOTANICALS
+============================== */
+
+.falling-botanicals {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+.falling-botanical {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+
+  animation: botanical-fall linear infinite;
+}
+
+.falling-botanical-shape {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  animation: botanical-tumble 6s ease-in-out infinite;
+}
+
+/* ==============================
+   FALLING ANIMATION
+============================== */
+
+@keyframes botanical-fall {
+  0% {
+    top: 0%;
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  5% {
+    opacity: 0.65;
+  }
+
+  25% {
+    transform: translateX(var(--drift));
+  }
+
+  50% {
+    transform: translateX(0);
+  }
+
+  75% {
+    transform: translateX(calc(-1 * var(--drift)));
+  }
+
+  87% {
+    opacity: 0.65;
+  }
+
+  96%,
+  100% {
+    opacity: 0;
+  }
+
+  100% {
+    top: 100%;
+    transform: translateX(0);
+  }
+}
+
+/* ==============================
+   ROTATING ANIMATION
+============================== */
+
+@keyframes botanical-tumble {
+  0%,
+  100% {
+    transform: rotate(-35deg) scaleX(0.8);
+  }
+
+  50% {
+    transform: rotate(145deg) scaleX(0.45);
+  }
+}
+
+/* ==============================
+   ANIMATION PAUSING
+============================== */
+
+.falling-paused .falling-botanical,
+.falling-paused .falling-botanical-shape {
+  animation-play-state: paused;
+}
+
+/* ==============================
+   PROJECT ARCHIVE VARIANT
+============================== */
+
+.botanical-journey--archive {
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.botanical-journey--archive .project-archive {
+  background: transparent;
+}
+
+.falling-botanicals--archive {
+  opacity: 0.85;
+}
+
+/* ==============================
+   MOBILE OPTIMIZATION
+============================== */
+
+@media (max-width: 768px) {
+  .falling-botanical:nth-child(n + 15) {
+    display: none;
+  }
+
+  .falling-botanicals--archive
+    .falling-botanical:nth-child(n + 13) {
+    display: none;
+  }
+
+  .falling-botanicals--archive {
+    opacity: 0.65;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .falling-botanicals {
+    display: none;
+  }
+}

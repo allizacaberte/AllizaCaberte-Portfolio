@@ -1,0 +1,32 @@
+.skills-vine {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Keep gradient references local to this SVG. */
+.skills-vine .vine-leaf path:first-child {
+  fill: var(--skills-leaf-fill);
+}
+.skills-vine .flower-petal path:first-child,
+.skills-vine .flower-breeze > path:first-child {
+  fill: var(--skills-flower-fill);
+}
+.skills-vine-offscreen .leaf-breeze,
+.skills-vine-offscreen .flower-breeze {
+  animation-play-state: paused;
+}
+
+/* Reserve room beneath the category navigation. */
+.skills-section {
+  padding-bottom: max(140px, 17.5vw);
+}
+@media (max-width: 600px) {
+  .skills-section { padding-bottom: 100px; }
+  .skills-vine { width: 145%; left: -22.5%; }
+}

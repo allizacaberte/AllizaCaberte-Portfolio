@@ -1,0 +1,368 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 80px 8%;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+/* Introduction */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-greeting {
+  color: var(--botanical);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+}
+
+.hero-name {
+  font-size: clamp(4rem, 7vw, 7rem);
+  font-weight: 500;
+  line-height: 0.95;
+  margin: 24px 0;
+}
+
+.hero-first-name,
+.hero-last-name {
+  display: block;
+}
+
+.hero-first-name {
+  color: var(--foreground);
+}
+
+.hero-last-name {
+  color: var(--accent);
+}
+
+.hero-role {
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  font-weight: 400;
+  color: var(--botanical);
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  max-width: 460px;
+}
+
+/* Buttons */
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.hero-primary-btn,
+.hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.hero-primary-btn {
+  background: var(--flower-center);
+  color: #21190e;
+  border: 1px solid var(--flower-center);
+  font-weight: 600;
+
+  box-shadow: 0 4px 15px rgba(217, 196, 154, 0.12);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Golden glow on hover */
+
+.hero-primary-btn:hover {
+  background: #efdfbe;
+  border-color: #efdfbe;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 6px 24px rgba(217, 196, 154, 0.3);
+}
+
+/* Button press */
+
+.hero-primary-btn:active {
+  transform: translateY(0);
+}
+
+/* Keyboard accessibility */
+
+.hero-primary-btn:focus-visible {
+  outline: 2px solid var(--flower-center);
+  outline-offset: 5px;
+}
+
+.hero-secondary-btn {
+  border: 1px solid var(--botanical);
+  color: var(--accent);
+}
+
+.hero-secondary-btn:hover {
+  background: rgba(167, 123, 200, 0.1);
+}
+
+/* Portrait */
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-frame {
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 3 / 4;
+  border-radius: 180px 180px 20px 20px;
+  border: 1px solid var(--botanical);
+  background: #1b1026;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.portrait-frame span {
+  color: var(--botanical);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px), (orientation: portrait) {
+  .hero {
+    padding: 70px 6%;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .portrait-frame {
+    max-width: 230px;
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 12vw, 5rem);
+  }
+
+  .hero-description {
+    margin: 0 auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+}
+
+.hero-primary-btn {
+  gap: 12px;
+  padding: 14px 28px;
+}
+
+.hero-primary-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.hero-primary-btn:hover svg {
+  transform: translateY(3px);
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-primary-btn,
+  .hero-primary-btn svg {
+    transition: none;
+  }
+
+  .hero-primary-btn:hover,
+  .hero-primary-btn:hover svg {
+    transform: none;
+  }
+}
+
+/* ==============================
+   HERO INTRODUCTION REVEAL
+============================== */
+
+.hero-greeting,
+.hero-first-name,
+.hero-last-name,
+.hero-role,
+.hero-description,
+.hero-buttons {
+  animation: hero-reveal 0.85s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Greeting */
+
+.hero-greeting {
+  display: inline-block;
+  animation-delay: 0.3s;
+}
+
+/* First name */
+
+.hero-first-name {
+  animation-delay: 0.6s;
+}
+
+/* Last name */
+
+.hero-last-name {
+  animation-delay: 0.9s;
+}
+
+/* Professional title */
+
+.hero-role {
+  animation-delay: 1.2s;
+}
+
+/* Introduction paragraph */
+
+.hero-description {
+  animation-delay: 1.5s;
+}
+
+/* Resume button */
+
+.hero-buttons {
+  animation-delay: 1.8s;
+}
+
+/* ==============================
+   REVEAL KEYFRAMES
+============================== */
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-greeting,
+  .hero-first-name,
+  .hero-last-name,
+  .hero-role,
+  .hero-description,
+  .hero-buttons {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Portrait and vine share one responsive anchor */
+.hero-visual { min-width: 0; }
+.portrait-garden {
+  position: relative;
+  width: min(350px, 68%);
+  aspect-ratio: 3 / 4;
+  isolation: isolate;
+}
+.portrait-garden .portrait-frame {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  max-width: none;
+  border-radius: 50% 50% 20px 20px / 38% 38% 20px 20px;
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+  .hero-container { gap: 30px; }
+  .hero-name { font-size: clamp(3rem, 6.5vw, 5rem); }
+}
+@media (max-width: 768px), (orientation: portrait) {
+  .hero { padding: 100px 6% 65px; }
+  .hero-container { gap: 55px; }
+  .portrait-garden { width: min(230px, 65%); }
+  .hero-name { font-size: clamp(2.5rem, 11vw, 5rem); }
+}
+
+/* Keep the portrait ornaments clear of the hero edges. */
+.hero-container { min-width: 0; }
+.hero-content { min-width: 0; }
+@media (max-width: 768px), (orientation: portrait) {
+  .hero { align-items: flex-start; }
+  .portrait-garden { width: min(230px, 65%); }
+}
+
+/* Larger portrait-oriented screens: preserve the stacked garden layout. */
+@media (min-width: 769px) and (orientation: portrait) {
+  .hero { align-items: center; padding: 100px 8% 80px; }
+  .hero-container { gap: 64px; }
+  .portrait-garden { width: min(320px, 65%); }
+  .hero-name { font-size: clamp(4rem, 8vw, 6rem); }
+}
+
+/* ==============================
+   PORTRAIT IMAGE
+============================== */
+
+.portrait-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait-image {
+  object-fit: cover;
+  object-position: center;
+}

@@ -1,0 +1,245 @@
+/* ==============================
+   BOTANICAL CONTAINER
+============================== */
+
+.hero-vine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--vine);
+  z-index: 1;
+}
+
+/* ==============================
+   MAIN VINE GROWTH
+============================== */
+
+.vine-stem {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  animation: grow-vine 4s linear forwards;
+}
+
+@keyframes grow-vine {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ==============================
+   LEAF GROWTH
+============================== */
+
+.vine-leaf {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: grow-leaf 0.7s ease-out forwards;
+}
+
+@keyframes grow-leaf {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==============================
+   TENDRIL GROWTH
+============================== */
+
+.vine-tendril {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  animation: grow-tendril 1.2s ease-out forwards;
+}
+
+@keyframes grow-tendril {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ==============================
+   FLOWER BLOOM
+============================== */
+
+.vine-flower {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: bloom-flower 1s ease-out forwards;
+}
+
+@keyframes bloom-flower {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Individual petal unfolding */
+
+.flower-petal {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: unfold-petal 0.9s ease-out forwards;
+}
+
+@keyframes unfold-petal {
+  0% {
+    opacity: 0;
+    transform: scale(0.15, 0.1);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Flower center reveal */
+
+.flower-center {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: reveal-center 0.5s ease-out forwards;
+}
+
+@keyframes reveal-center {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .vine-stem,
+  .vine-tendril {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .vine-leaf,
+  .vine-flower,
+  .flower-petal,
+  .flower-center {
+    animation: none;
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==============================
+   INTERTWINED SECONDARY VINE
+============================== */
+
+.twining-vine {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+
+  animation: grow-vine 4.5s linear forwards;
+  animation-delay: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twining-vine {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Gentle breeze after the garden finishes growing */
+.leaf-breeze,
+.flower-breeze {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.leaf-breeze {
+  animation: leaf-breeze 6s ease-in-out infinite;
+}
+
+.flower-breeze {
+  animation: flower-breeze 7s ease-in-out infinite;
+}
+
+@keyframes leaf-breeze {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(4deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+@keyframes flower-breeze {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-breeze,
+  .flower-breeze {
+    animation: none;
+  }
+}
+
+/* The SVG uses the exact portrait box, with visible desktop extensions. */
+.hero-vine--portrait {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
+}

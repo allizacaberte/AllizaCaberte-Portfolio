@@ -1,0 +1,167 @@
+
+/* ==============================
+   SKILL CARD
+============================== */
+
+.skill-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 155px;
+
+  padding: 22px 12px;
+
+  background: #15101c;
+
+  border: 1px solid rgba(167, 123, 200, 0.2);
+  border-radius: 12px;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+/* ==============================
+   TECHNOLOGY ICON
+============================== */
+
+.skill-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  background: rgba(167, 123, 200, 0.06);
+
+  border: 1px solid rgba(167, 123, 200, 0.1);
+  border-radius: 12px;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill-icon {
+  font-size: 36px;
+  line-height: 1;
+
+  transition: transform 0.3s ease;
+}
+
+/* White icons for dark backgrounds */
+
+.skill-icon.devicon-nextjs-plain,
+.skill-icon.devicon-express-plain,
+.skill-icon.devicon-github-plain,
+.skill-icon.devicon-flask-plain {
+  color: var(--foreground);
+}
+
+/* ==============================
+   SKILL NAME
+============================== */
+
+.skill-name {
+  color: var(--accent);
+
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ==============================
+   HOVER EFFECTS
+============================== */
+
+@media (hover: hover) {
+  .skill-card:hover {
+    transform: translateY(-6px);
+
+    background: #1b1424;
+    border-color: var(--flower-center);
+
+    box-shadow:
+      0 8px 25px rgba(0, 0, 0, 0.25),
+      0 0 20px rgba(167, 123, 200, 0.08);
+  }
+
+  .skill-card:hover .skill-icon-container {
+    background: rgba(167, 123, 200, 0.1);
+
+    box-shadow: 0 0 20px
+      color-mix(
+        in srgb,
+        var(--skill-color) 20%,
+        transparent
+      );
+  }
+
+  .skill-card:hover .skill-icon {
+    transform: scale(1.12);
+  }
+
+  .skill-card:hover .skill-name {
+    color: var(--flower-center);
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+  .skill-card {
+    min-height: 125px;
+    padding: 16px 8px;
+    gap: 12px;
+  }
+
+  .skill-icon-container {
+    width: 50px;
+    height: 50px;
+  }
+
+  .skill-icon {
+    font-size: 28px;
+  }
+
+  .skill-name {
+    font-size: 0.72rem;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card,
+  .skill-icon-container,
+  .skill-icon {
+    transition: none;
+  }
+
+  .skill-card:hover,
+  .skill-card:hover .skill-icon {
+    transform: none;
+  }
+}
+
+.skill-icon.devicon-express-original {
+  color: #ffffff;
+}

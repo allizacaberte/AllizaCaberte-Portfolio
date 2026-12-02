@@ -1,0 +1,459 @@
+
+/* ==============================
+   FEATURED PROJECTS SECTION
+============================== */
+
+.featured-projects {
+  position: relative;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 120px 6% 90px;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.featured-container {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* ==============================
+   SECTION HEADING
+============================== */
+
+.featured-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.featured-eyebrow {
+  display: inline-block;
+
+  color: var(--botanical);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+
+  margin-bottom: 16px;
+}
+
+.featured-heading h2 {
+  color: var(--accent);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+
+  margin-bottom: 18px;
+}
+
+.featured-heading p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* ==============================
+   CAROUSEL LAYOUT
+============================== */
+
+.featured-carousel {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 24px;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 28px;
+  min-width: 0;
+  padding: 10px 0;
+}
+
+/* ==============================
+   CAROUSEL ARROWS
+============================== */
+
+.carousel-arrow {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--accent);
+  background: rgba(167, 123, 200, 0.05);
+
+  border: 1px solid rgba(167, 123, 200, 0.25);
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+@media (hover: hover) {
+  .carousel-arrow:hover {
+    color: var(--flower-center);
+    background: rgba(217, 196, 154, 0.08);
+    border-color: var(--flower-center);
+    transform: scale(1.08);
+  }
+}
+
+.carousel-arrow:active {
+  transform: scale(0.95);
+}
+
+/* ==============================
+   PAGINATION DOTS
+============================== */
+
+.carousel-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 25px;
+}
+
+.carousel-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 28px;
+  height: 28px;
+
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel-dot::before {
+  content: "";
+  display: block;
+
+  width: 7px;
+  height: 7px;
+
+  background: rgba(167, 123, 200, 0.35);
+  border-radius: 20px;
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.carousel-dot.active::before {
+  width: 24px;
+  background: var(--flower-center);
+}
+
+.carousel-dot:hover::before {
+  background: var(--botanical);
+}
+
+/* ==============================
+   EXPLORE ALL PROJECTS BUTTON
+============================== */
+
+.featured-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.all-projects-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  padding: 14px 28px;
+
+  color: var(--flower-center);
+  background: transparent;
+
+  border: 1px solid var(--flower-center);
+  border-radius: 4px;
+
+  font-size: 0.85rem;
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.all-projects-btn svg {
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+  .all-projects-btn:hover {
+    color: #21190e;
+    background: var(--flower-center);
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 24px
+      rgba(217, 196, 154, 0.2);
+  }
+
+  .all-projects-btn:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+/* ==============================
+   KEYBOARD ACCESSIBILITY
+============================== */
+
+.carousel-arrow:focus-visible,
+.carousel-dot:focus-visible,
+.all-projects-btn:focus-visible {
+  outline: 2px solid var(--flower-center);
+  outline-offset: 5px;
+}
+
+/* ==============================
+   TABLET RESPONSIVENESS
+============================== */
+
+@media (max-width: 1024px) {
+  .featured-projects {
+    padding: 110px 5% 80px;
+  }
+
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .featured-carousel {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    gap: 16px;
+  }
+
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 600px) {
+  .featured-projects {
+    padding: 100px 4% 65px;
+  }
+
+  .featured-heading {
+    margin-bottom: 30px;
+    padding: 0 12px;
+  }
+
+  .featured-heading h2 {
+    font-size: clamp(2.3rem, 9vw, 3rem);
+  }
+
+  .featured-heading p {
+    font-size: 0.8rem;
+  }
+
+  .featured-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+  }
+
+  .featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .featured-carousel {
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    gap: 8px;
+  }
+
+  .carousel-arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .carousel-arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .featured-actions {
+    margin-top: 25px;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-arrow,
+  .carousel-dot::before,
+  .all-projects-btn,
+  .all-projects-btn svg {
+    transition: none;
+  }
+
+  .carousel-arrow:hover,
+  .carousel-arrow:active,
+  .all-projects-btn:hover,
+  .all-projects-btn:hover svg {
+    transform: none;
+  }
+}
+
+
+/* ==============================
+   INFINITE CAROUSEL
+============================== */
+
+.carousel-interaction {
+  min-width: 0;
+}
+
+.carousel-viewport {
+  --carousel-gap: 28px;
+  --card-width: calc((100% - 56px) / 3);
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+  padding: 12px 0 20px;
+
+  touch-action: pan-y;
+}
+
+.carousel-track {
+  display: flex;
+  align-items: stretch;
+
+  width: 100%;
+  gap: var(--carousel-gap);
+}
+
+.carousel-slide {
+  display: flex;
+  flex: 0 0 var(--card-width);
+  min-width: 0;
+}
+
+.carousel-slide .project-card {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==============================
+   AUTOPLAY CONTROL
+============================== */
+
+.carousel-playback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+  margin-left: 10px;
+
+  color: var(--muted);
+  background: transparent;
+
+  border: 1px solid rgba(167, 123, 200, 0.2);
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.carousel-playback:hover {
+  color: var(--flower-center);
+  border-color: var(--flower-center);
+  background: rgba(217, 196, 154, 0.05);
+}
+
+.carousel-playback:focus-visible {
+  outline: 2px solid var(--flower-center);
+  outline-offset: 4px;
+}
+
+/* ==============================
+   TABLET CAROUSEL
+============================== */
+
+@media (max-width: 1100px) {
+  .carousel-viewport {
+    --carousel-gap: 20px;
+    --card-width: calc((100% - 20px) / 2);
+  }
+}
+
+/* ==============================
+   MOBILE CAROUSEL
+============================== */
+
+@media (max-width: 600px) {
+  .carousel-viewport {
+    --carousel-gap: 16px;
+    --card-width: 100%;
+  }
+
+  .carousel-playback {
+    width: 28px;
+    height: 28px;
+    margin-left: 6px;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track,
+  .carousel-playback {
+    transition: none !important;
+  }
+}
+
+/* Keep the fireflies behind all interactive project content. */
+.featured-projects {
+  isolation: isolate;
+}
+
+.featured-container {
+  z-index: 1;
+}

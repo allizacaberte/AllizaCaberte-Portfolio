@@ -1,0 +1,277 @@
+
+/* ==============================
+   PROJECT ARCHIVE
+============================== */
+
+.project-archive {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 100svh;
+
+  background: var(--background);
+
+  padding: 40px 7% 30px;
+  overflow: hidden;
+}
+
+/* ==============================
+   BACKGROUND DECORATION
+============================== */
+
+.archive-glow {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse 650px 400px at 50% 180px,
+    rgba(81, 0, 117, 0.18),
+    transparent 100%
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.archive-container {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1300px;
+
+  margin: 0 auto;
+}
+
+/* ==============================
+   BACK NAVIGATION
+============================== */
+
+.archive-navigation {
+  display: flex;
+  align-items: center;
+}
+
+.archive-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--flower-center);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.archive-back svg {
+  transition: transform 0.3s ease;
+}
+
+.archive-back:hover svg {
+  transform: translateX(-4px);
+}
+
+.archive-back:focus-visible {
+  outline: 2px solid var(--flower-center);
+  outline-offset: 5px;
+}
+
+/* ==============================
+   PAGE HEADING
+============================== */
+
+.archive-heading {
+  max-width: 750px;
+
+  margin: 75px auto 40px;
+
+  text-align: center;
+}
+
+.archive-eyebrow {
+  display: inline-block;
+
+  color: var(--botanical);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+
+  margin-bottom: 20px;
+}
+
+.archive-heading h1 {
+  color: var(--accent);
+
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 500;
+  line-height: 1.15;
+
+  margin-bottom: 20px;
+}
+
+.archive-heading p {
+  color: var(--muted);
+
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* ==============================
+   CATEGORY FILTERS
+============================== */
+
+.archive-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+
+  margin-bottom: 50px;
+}
+
+.archive-filter {
+  padding: 11px 20px;
+
+  color: var(--accent);
+  background: rgba(167, 123, 200, 0.04);
+  border: 1px solid rgba(167, 123, 200, 0.2);
+  border-radius: 30px;
+
+  font-family: inherit;
+  font-size: 0.78rem;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.archive-filter:hover {
+  border-color: var(--flower-center);
+}
+
+.archive-filter.active {
+  color: var(--background);
+  background: var(--flower-center);
+  border-color: var(--flower-center);
+}
+
+.archive-filter:focus-visible {
+  outline: 2px solid var(--flower-center);
+  outline-offset: 4px;
+}
+
+/* ==============================
+   PROJECT GRID
+============================== */
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 28px;
+}
+
+/* ==============================
+   PROJECT COUNT
+============================== */
+
+.archive-count {
+  margin-top: 40px;
+
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.archive-footer {
+  margin-top: 70px;
+  padding-top: 25px;
+
+  border-top: 1px solid rgba(167, 123, 200, 0.15);
+
+  text-align: center;
+}
+
+.archive-footer p {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1100px) {
+  .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+  .project-archive {
+    padding: 25px 6% 25px;
+  }
+
+  .archive-heading {
+    margin: 55px auto 30px;
+  }
+
+  .archive-heading h1 {
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+  }
+
+  .archive-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+  }
+
+  .archive-heading p {
+    font-size: 0.85rem;
+  }
+
+  .archive-filters {
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+
+  .archive-filter {
+    padding: 9px 14px;
+    font-size: 0.7rem;
+  }
+
+  .archive-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .archive-footer {
+    margin-top: 45px;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-back svg,
+  .archive-filter {
+    transition: none;
+  }
+
+  .archive-back:hover svg {
+    transform: none;
+  }
+}
